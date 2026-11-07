@@ -15,16 +15,23 @@ export default function ModelComparisonChart({
   results = {}, 
   metricKey = "avg_cumulative_reward",
   metricTitle = "Average Cumulative Reward per Session",
-  unit = ""
+  unit = "",
+  isPct = false
 }) {
   const modelNames = ["Collaborative Filtering", "Contextual Bandit", "DQN", "PPO"];
   
   const chartData = modelNames.map(name => {
     const res = results[name] || {};
+    let val = res[metricKey] !== undefined ? res[metricKey] : 0;
+    if (isPct || unit === "%") {
+      if (val <= 1.0 && val >= 0) {
+        val = Number((val * 100).toFixed(1));
+      }
+    }
     return {
       name: name === "Collaborative Filtering" ? "CF Baseline" : name === "Contextual Bandit" ? "LinUCB Bandit" : name,
       fullName: name,
-      value: res[metricKey] !== undefined ? res[metricKey] : 0,
+      value: val,
       std: res.std_cumulative_reward || 0
     };
   });

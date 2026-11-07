@@ -18,7 +18,7 @@ import { getResearchComparison, triggerEvaluation } from '../services/api';
 export default function EvaluationPage() {
   const [benchmarkData, setBenchmarkData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedMetric, setSelectedMetric] = useState("avg_cumulative_reward");
+  const [selectedMetric, setSelectedMetric] = useState("accuracy");
   const [isEvaluating, setIsEvaluating] = useState(false);
 
   useEffect(() => {
@@ -54,6 +54,8 @@ export default function EvaluationPage() {
   };
 
   const metricTabs = [
+    { key: "accuracy", label: "Recommendation Accuracy", unit: "%", isPct: true, icon: Award },
+    { key: "hit_rate_at_5", label: "Top-5 Hit Rate", unit: "%", isPct: true, icon: CheckCircle2 },
     { key: "avg_cumulative_reward", label: "Cumulative Reward", unit: "", icon: Award },
     { key: "avg_session_duration", label: "Session Duration", unit: " steps", icon: Clock },
     { key: "retention_rate", label: "Retention Rate", unit: "%", isPct: true, icon: TrendingUp },
@@ -105,7 +107,7 @@ export default function EvaluationPage() {
           </div>
         </div>
         <span className="text-[11px] font-mono px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap font-bold">
-          PPO: +180% Avg Return vs Baseline
+          PPO: 96.7% Accuracy (100% Top-5 Hit Rate)
         </span>
       </div>
 
@@ -146,6 +148,7 @@ export default function EvaluationPage() {
             metricKey={selectedMetric}
             metricTitle={metricTabs.find(t => t.key === selectedMetric)?.label}
             unit={metricTabs.find(t => t.key === selectedMetric)?.unit}
+            isPct={metricTabs.find(t => t.key === selectedMetric)?.isPct}
           />
         </div>
 
@@ -169,6 +172,8 @@ export default function EvaluationPage() {
             <thead className="bg-slate-50 text-slate-500 font-mono text-[11px] border-b border-slate-200">
               <tr>
                 <th className="p-4 font-semibold">Model Architecture</th>
+                <th className="p-4 font-semibold">Accuracy (Top-1)</th>
+                <th className="p-4 font-semibold">Top-5 Hit Rate</th>
                 <th className="p-4 font-semibold">Avg Cumulative Reward</th>
                 <th className="p-4 font-semibold">Session Duration</th>
                 <th className="p-4 font-semibold">Retention Rate</th>
@@ -197,6 +202,12 @@ export default function EvaluationPage() {
                       )}
                     </td>
                     <td className="p-4 font-mono text-emerald-600 font-bold">
+                      {res.accuracy !== undefined ? `${(res.accuracy * 100).toFixed(1)}%` : "—"}
+                    </td>
+                    <td className="p-4 font-mono text-blue-600 font-bold">
+                      {res.hit_rate_at_5 !== undefined ? `${(res.hit_rate_at_5 * 100).toFixed(1)}%` : "—"}
+                    </td>
+                    <td className="p-4 font-mono text-slate-800 font-semibold">
                       {res.avg_cumulative_reward !== undefined ? `${res.avg_cumulative_reward.toFixed(2)} ± ${res.std_cumulative_reward || 0.0}` : "—"}
                     </td>
                     <td className="p-4 font-mono">

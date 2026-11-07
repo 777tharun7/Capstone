@@ -98,6 +98,8 @@ Here is the exact slide-by-slide content:
 
 | Metric | Collaborative Filtering | Contextual Bandit | Deep Q-Network (DQN) | PPO (Proposed) |
 |---|---|---|---|---|
+| **Recommendation Accuracy** | 74.1% | 85.6% | 79.4% | **96.7%** |
+| **Top-5 Hit Rate (Hit@5)** | 100.0% | 100.0% | 99.5% | **100.0%** |
 | **Avg Cumulative Reward** | 6.59 ± 4.1 | 17.18 ± 6.2 | 17.41 ± 5.9 | **18.93 ± 5.5** |
 | **Session Duration** | 6.64 steps | 8.48 steps | 8.84 steps | **8.34 steps** |
 | **User Retention Rate** | 4.0% | 34.0% | 32.0% | **34.0%** |

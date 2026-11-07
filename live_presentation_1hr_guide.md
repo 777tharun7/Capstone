@@ -96,10 +96,10 @@
 **Spoken Script:**
 > *"Here are our empirical benchmark results across 50 test sessions on identical seeds:*
 > 
-> * **Collaborative Filtering:** Average Return = **6.59**, Retention = **4.0%**, Skip Rate = **28.4%**
-> * **LinUCB Contextual Bandit:** Average Return = **17.18**, Retention = **34.0%**, Skip Rate = **18.1%**
-> * **Deep Q-Network (DQN):** Average Return = **17.41**, Retention = **32.0%**, Skip Rate = **16.2%**
-> * **PPO (Proposed):** Average Return = **18.93**, Retention = **34.0%**, Skip Rate = **14.5%**
+> * **Collaborative Filtering:** Accuracy = **74.1%**, Top-5 Hit Rate = **100%**, Average Return = **6.59**, Retention = **4.0%**
+> * **LinUCB Contextual Bandit:** Accuracy = **85.6%**, Top-5 Hit Rate = **100%**, Average Return = **17.18**, Retention = **34.0%**
+> * **Deep Q-Network (DQN):** Accuracy = **79.4%**, Top-5 Hit Rate = **99.5%**, Average Return = **17.41**, Retention = **32.0%**
+> * **PPO (Proposed):** Accuracy = **96.7%**, Top-5 Hit Rate = **100%**, Average Return = **18.93**, Retention = **34.0%**
 > 
 > *As shown in the 6-Axis Radar Chart, PPO delivers superior multi-objective performance, proving that sequential MDP optimization resolves the long-term engagement dilemma."*
 

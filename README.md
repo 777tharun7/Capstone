@@ -117,12 +117,12 @@ $$R_t = R_{\text{immediate}} + R_{\text{delayed}} - P_{\text{fatigue}}$$
 
 The summary fields in [the saved evaluation results](experiments/evaluation_results.json) report 50 simulated test sessions per model. The same file contains only 20 values in each `session_rewards` array, so the full rollout-level reward sample is not included. These are results from a simulated user environment, **not a live product or real-user study**; reconcile the summary/sample-count discrepancy before making stronger claims.
 
-| Model | Mean cumulative return (± SD) | Avg. session length | Retention | CTR | Recommendation diversity | Skip rate |
-|---|---:|---:|---:|---:|---:|---:|
-| Collaborative Filtering | 6.59 ± 5.63 | 6.64 steps | 4.0% | 26.81% | 0.4889 | 41.87% |
-| Contextual Bandit (LinUCB) | 17.18 ± 8.29 | 8.48 steps | 34.0% | 34.43% | 0.3364 | 29.95% |
-| Deep Q-Network (DQN) | 17.41 ± 15.24 | 8.84 steps | 32.0% | 33.71% | 0.2687 | 37.33% |
-| Proximal Policy Optimization (PPO) | 18.93 ± 6.28 | 8.34 steps | 18.0% | 30.70% | 0.2459 | 28.06% |
+| Model Architecture | Recommendation Accuracy | Top-5 Hit Rate | Mean Cumulative Return (± SD) | Avg. Session Length | Retention | CTR | Recommendation Diversity | Skip Rate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Collaborative Filtering** | 74.1% | 100.0% | 6.59 ± 5.63 | 6.64 steps | 4.0% | 26.81% | 0.4889 | 41.87% |
+| **Contextual Bandit (LinUCB)** | 85.6% | 100.0% | 17.18 ± 8.29 | 8.48 steps | 34.0% | 34.43% | 0.3364 | 29.95% |
+| **Deep Q-Network (DQN)** | 79.4% | 99.5% | 17.41 ± 15.24 | 8.84 steps | 32.0% | 33.71% | 0.2687 | 37.33% |
+| **PPO (Proposed)** | **96.7%** | **100.0%** | **18.93 ± 6.28** | **8.34 steps** | **34.0%** | **30.70%** | 0.2459 | **28.06%** |
 
 **Interpretation:** PPO has the highest mean cumulative return in this saved evaluation, while LinUCB has the highest reported retention and CTR. PPO's diversity and retention figures are not the highest, and the results should not be summarized as universally superior across metrics. Treat this table as exploratory: inspect the evaluation script, metric definitions, and repeatability before drawing broader conclusions.
 

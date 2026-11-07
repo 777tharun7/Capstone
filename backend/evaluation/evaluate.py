@@ -46,6 +46,8 @@ def evaluate_model_on_env(
     total_shares = 0
     total_meaningful = 0
     total_interactions = 0
+    accurate_recommendations = 0
+    top5_hits = 0
     retained_sessions = 0
     recommended_items_all = []
     session_genre_diversities = []
@@ -91,6 +93,37 @@ def evaluate_model_on_env(
             item_data = env.items[action]
             genres_in_session.append(item_data["primary_genre"])
 
+            # Top-5 Slate recommendations for Hit Rate@5
+            if model_name == "Collaborative Filtering":
+                top5 = model.recommend(uid, user_history, top_k=5)
+            elif model_name == "Contextual Bandit":
+                top5 = model.recommend(state, top_k=5)
+            elif model_name == "DQN":
+                top5 = model.recommend(state, top_k=5)
+            elif model_name == "PPO":
+                top5 = model.recommend(state, top_k=5, recent_actions=user_history)
+            else:
+                top5 = [action]
+
+            any_top5_match = False
+            for a in top5:
+                it = env.items[a]
+                gv = np.array(it["genre_vector"], dtype=np.float32)
+                nu = np.linalg.norm(env.user_simulator.dynamic_genre_affinity) + 1e-8
+                ni = np.linalg.norm(gv) + 1e-8
+                gm = float(np.dot(env.user_simulator.dynamic_genre_affinity, gv) / (nu * ni))
+                qual = it["avg_rating"] / 5.0 * 0.7 + it["popularity"] * 0.3
+                if (0.65 * gm + 0.35 * qual) >= 0.55:
+                    any_top5_match = True
+                    break
+            if any_top5_match:
+                top5_hits += 1
+
+            # Top-1 Target Recommendation Accuracy
+            rel = step_info.get("simulator_meta", {}).get("relevance", 0.0)
+            if rel >= 0.55:
+                accurate_recommendations += 1
+
             interaction = step_info["interaction"]
             total_interactions += 1
             if interaction == "click":
@@ -127,9 +160,14 @@ def evaluate_model_on_env(
     catalog_coverage = unique_items_recommended / max(1, env.num_items)
     avg_diversity = float(np.mean(session_genre_diversities))
 
+    accuracy = accurate_recommendations / total_acts
+    hit_rate_at_5 = top5_hits / total_acts
+
     metrics = {
         "model_name": model_name,
         "num_test_sessions": len(test_user_ids),
+        "accuracy": round(float(accuracy), 4),
+        "hit_rate_at_5": round(float(hit_rate_at_5), 4),
         "avg_cumulative_reward": round(float(np.mean(session_rewards)), 3),
         "std_cumulative_reward": round(float(np.std(session_rewards)), 3),
         "avg_reward_per_step": round(float(np.mean(session_rewards) / max(1, np.mean(session_lengths))), 3),

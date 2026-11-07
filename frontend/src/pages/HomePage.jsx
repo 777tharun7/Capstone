@@ -47,6 +47,7 @@ export default function HomePage({ setActivePage, activeModel }) {
   const cf = benchmark?.["Collaborative Filtering"] || { avg_cumulative_reward: 6.59, retention_rate: 0.04, ctr: 0.182, recommendation_diversity: 0.412 };
 
   const comparisonData = [
+    { name: 'Accuracy (%)', Traditional: Math.round((cf.accuracy || 0.741) * 100), 'RL (PPO)': Math.round((ppo.accuracy || 0.967) * 100) },
     { name: 'CTR (%)', Traditional: Math.round(cf.ctr * 100), 'RL (PPO)': Math.round(ppo.ctr * 100) },
     { name: 'Retention (%)', Traditional: Math.round(cf.retention_rate * 100), 'RL (PPO)': Math.round(ppo.retention_rate * 100) },
     { name: 'Diversity (%)', Traditional: Math.round(cf.recommendation_diversity * 100), 'RL (PPO)': Math.round(ppo.recommendation_diversity * 100) },

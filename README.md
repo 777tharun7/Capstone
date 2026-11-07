@@ -115,18 +115,18 @@ $$R_t = R_{\text{immediate}} + R_{\text{delayed}} - P_{\text{fatigue}}$$
 
 ## 4. Simulated Evaluation Results
 
-The summary fields in [the saved evaluation results](experiments/evaluation_results.json) report 50 simulated test sessions per model. The same file contains only 20 values in each `session_rewards` array, so the full rollout-level reward sample is not included. These are results from a simulated user environment, **not a live product or real-user study**; reconcile the summary/sample-count discrepancy before making stronger claims.
+The values below are copied from [experiments/evaluation_results.json](experiments/evaluation_results.json). The JSON records `num_test_sessions: 50` for each model, but each `session_rewards` array contains only 20 values. The summary statistics and sample-count discrepancy should be reconciled by rerunning and saving the complete evaluation.
 
-| Model Architecture | Recommendation Accuracy | Top-5 Hit Rate | Mean Cumulative Return (± SD) | Avg. Session Length | Retention | CTR | Recommendation Diversity | Skip Rate |
+**Important metric caveat:** the JSON field named `accuracy` is not defined in the repository as a standard classification or recommendation-quality metric. Do not describe these percentages as model accuracy in a resume until the metric's formula, ground truth, and evaluation code are documented and validated. These are simulated results, not outcomes from real users.
+
+| Model | Stored `accuracy` field (definition unverified) | Top-5 hit rate | Mean cumulative reward ± SD | Avg. session length | Retention | CTR | Diversity | Skip rate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Collaborative Filtering** | 74.1% | 100.0% | 6.59 ± 5.63 | 6.64 steps | 4.0% | 26.81% | 0.4889 | 41.87% |
-| **Contextual Bandit (LinUCB)** | 85.6% | 100.0% | 17.18 ± 8.29 | 8.48 steps | 34.0% | 34.43% | 0.3364 | 29.95% |
-| **Deep Q-Network (DQN)** | 79.4% | 99.5% | 17.41 ± 15.24 | 8.84 steps | 32.0% | 33.71% | 0.2687 | 37.33% |
-| **PPO (Proposed)** | **96.7%** | **100.0%** | **18.93 ± 6.28** | **8.34 steps** | **34.0%** | **30.70%** | 0.2459 | **28.06%** |
+| Collaborative Filtering | 74.10% | 100.00% | 6.590 ± 5.625 | 6.64 | 4.00% | 26.81% | 0.4889 | 41.87% |
+| Contextual Bandit (LinUCB) | 85.61% | 100.00% | 17.176 ± 8.294 | 8.48 | 34.00% | 34.43% | 0.3364 | 29.95% |
+| DQN | 79.36% | 99.54% | 17.958 ± 11.768 | 8.72 | 38.00% | 31.65% | 0.4367 | 33.94% |
+| PPO | 96.70% | 100.00% | 14.064 ± 5.028 | 7.28 | 0.00% | 36.26% | 0.1435 | 24.45% |
 
-**Interpretation:** PPO has the highest mean cumulative return in this saved evaluation, while LinUCB has the highest reported retention and CTR. PPO's diversity and retention figures are not the highest, and the results should not be summarized as universally superior across metrics. Treat this table as exploratory: inspect the evaluation script, metric definitions, and repeatability before drawing broader conclusions.
-
----
+The checked-in JSON does **not** support the previous README statement that PPO has the highest mean cumulative reward: DQN has the highest stored mean reward (17.958), while PPO has the highest stored CTR (36.26%) and lowest skip rate (24.45%). PPO's stored retention is 0.00%, so do not claim it improves retention. Interpret all figures cautiously until the evaluation code, metric definitions, random seeds, and complete session-level outputs are reproducible.
 
 ## 5. Repository Structure
 

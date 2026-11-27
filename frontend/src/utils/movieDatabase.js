@@ -5,6 +5,7 @@
 
 export const MOVIE_DETAILS = {
   "Braveheart (1995)": {
+    trailer_id: "1NJO0jxBtMo",
     title: "Braveheart (1995)",
     year: 1995,
     duration: "1h 54m",
@@ -20,6 +21,7 @@ export const MOVIE_DETAILS = {
     tagline: "Every man dies, not every man really lives."
   },
   "Apollo 13 (1995)": {
+    trailer_id: "KtEIMC58sZo",
     title: "Apollo 13 (1995)",
     year: 1995,
     duration: "2:20:00",
@@ -34,6 +36,7 @@ export const MOVIE_DETAILS = {
     tagline: "Houston, we have a problem."
   },
   "Star Wars (1977)": {
+    trailer_id: "vZ734NWnAHA",
     title: "Star Wars (1977)",
     year: 1977,
     duration: "2:01:00",
@@ -48,6 +51,7 @@ export const MOVIE_DETAILS = {
     tagline: "A long time ago in a galaxy far, far away..."
   },
   "Gladiator (2000)": {
+    trailer_id: "owK1qxWDky4",
     title: "Gladiator (2000)",
     year: 2000,
     duration: "2:35:00",
@@ -62,6 +66,7 @@ export const MOVIE_DETAILS = {
     tagline: "What we do in life echoes in eternity."
   },
   "The Lord of the Rings (2001)": {
+    trailer_id: "V75dMMIW2B4",
     title: "The Lord of the Rings (2001)",
     year: 2001,
     duration: "2:58:00",
@@ -173,6 +178,7 @@ export const MOVIE_DETAILS = {
     tagline: "Fear can hold you prisoner. Hope can set you free."
   },
   "Pulp Fiction (1994)": {
+    trailer_id: "s7EdQ4FqbhY",
     title: "Pulp Fiction (1994)",
     year: 1994,
     duration: "2:34:00",
@@ -186,6 +192,7 @@ export const MOVIE_DETAILS = {
     tagline: "Girls like me don't make invitations like this to just anyone and everyone."
   },
   "Toy Story (1995)": {
+    trailer_id: "v-PjgYDrg70",
     title: "Toy Story (1995)",
     year: 1995,
     duration: "1:21:00",
@@ -199,6 +206,7 @@ export const MOVIE_DETAILS = {
     tagline: "Hang on for the comedy that goes to infinity and beyond!"
   },
   "default": {
+    trailer_id: "YE7VzlLtp-4",
     title: "Feature Film",
     year: 1995,
     duration: "2:05:00",
@@ -237,4 +245,25 @@ export function getMovieDetails(title, primaryGenre) {
     primary_genre: primaryGenre || "Action",
     overview: `${title} is a landmark ${primaryGenre || "cinematic"} title from the MovieLens research collection, selected by the RL policy network based on user sequential state affinities.`
   };
+}
+
+// Curated high-reliability trailer and creative commons video IDs by genre
+export const GENRE_TRAILER_FALLBACKS = {
+  Animation: "YE7VzlLtp-4", // Big Buck Bunny (Open Movie 4K)
+  "Sci-Fi": "R6MlUcmOul8",   // Tears of Steel (Open Sci-Fi 4K)
+  Action: "owK1qxWDky4",     // Gladiator Trailer
+  Adventure: "eRsGyueVLvQ",  // Sintel (Open Fantasy 4K)
+  Comedy: "v-PjgYDrg70",     // Toy Story
+  Crime: "s7EdQ4FqbhY",      // Pulp Fiction
+  Drama: "PLl99DlL6b4",      // Shawshank Redemption
+  Horror: "W6Mm8Sbe__o",     // Silence of the Lambs
+  Thriller: "YoHD9XEInc0",   // Inception
+  War: "1NJO0jxBtMo",        // Braveheart
+  default: "YE7VzlLtp-4"     // Creative Commons Open Movie
+};
+
+export function getMovieTrailerId(title, primaryGenre) {
+  const details = getMovieDetails(title, primaryGenre);
+  if (details && details.trailer_id) return details.trailer_id;
+  return GENRE_TRAILER_FALLBACKS[primaryGenre] || GENRE_TRAILER_FALLBACKS.default;
 }

@@ -27,7 +27,7 @@ export default function DashboardPage({ setActivePage }) {
   const [usersCount, setUsersCount] = useState(200);
   const [isImageExpanded, setIsImageExpanded] = useState(false);
 
-  const CANVA_PRESENTATION_URL = "https://www.canva.com/design/DAHE30f5Rng/nRYyVji8Ic8T4Sx3VTX5uw/edit";
+  const CANVA_PRESENTATION_URL = "https://www.canva.com/design/DAHcBud5H1I/WoY9pcdQ4tdOuhEJYPtvxw/edit";
 
   useEffect(() => {
     fetchData();

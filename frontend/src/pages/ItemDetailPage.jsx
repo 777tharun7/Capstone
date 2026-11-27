@@ -40,7 +40,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { getItemDetail, recordInteraction, getRecommendations } from '../services/api';
-import { getMovieDetails, MOVIE_DETAILS } from '../utils/movieDatabase';
+import { getMovieDetails, MOVIE_DETAILS, getMovieTrailerId } from '../utils/movieDatabase';
 
 export default function ItemDetailPage({ itemId, onBack, currentUser = 1, activeModel = "PPO" }) {
   const [currentMovie, setCurrentMovie] = useState(null);
@@ -55,6 +55,37 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
   const [isWhyPanelOpen, setIsWhyPanelOpen] = useState(true);
   const [toastMessage, setToastMessage] = useState(null);
   const [rlRecalculating, setRlRecalculating] = useState(false);
+  const [isTrailerActive, setIsTrailerActive] = useState(true);
+  const [dwellTimeSec, setDwellTimeSec] = useState(0);
+  const [dwellRewarded, setDwellRewarded] = useState(false);
+
+  const currentTrailerId = currentMovie 
+    ? getMovieTrailerId(currentMovie.title, currentMovie.primary_genre || currentMovie.genres?.[0]) 
+    : "YE7VzlLtp-4";
+
+  // Real Dwell-Time Tracking for RL Policy
+  useEffect(() => {
+    let interval;
+    if (isPlaying && isTrailerActive) {
+      interval = setInterval(() => {
+        setDwellTimeSec(prev => {
+          const next = prev + 1;
+          if (next >= 5 && !dwellRewarded) {
+            setDwellRewarded(true);
+            const actId = currentMovie?.action_id ?? itemId ?? 10;
+            recordInteraction(currentUser, actId, 'meaningful_interaction', activeModel).catch(console.error);
+            setToastMessage({
+              type: 'dwell',
+              title: 'Dwell Time Reached (+2.0 Reward)',
+              desc: 'High watch engagement logged to dynamic state.'
+            });
+          }
+          return next;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isPlaying, isTrailerActive, dwellRewarded, currentMovie, itemId, currentUser, activeModel]);
 
   // Dynamic Up-Next RL Recommendations
   const [upNextList, setUpNextList] = useState([
@@ -356,27 +387,52 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
            ========================================================================= */}
         <div className="lg:col-span-8 space-y-5">
           
-          {/* 1. Cinematic Movie Player Screen */}
+          {/* 1. Cinematic Movie Player Screen with Live Video Embed */}
           <div className="relative aspect-video rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl group select-none">
             
-            {/* Backdrop / Video Poster Image */}
-            <img 
-              src={currentMovie?.backdrop || "https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=1400&auto=format&fit=crop&q=80"} 
-              alt={currentMovie?.title || "Movie Player"}
-              className="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-102"
-            />
+            {isTrailerActive && isPlaying ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${currentTrailerId}?autoplay=1&enablejsapi=1&rel=0&modestbranding=1`}
+                title={currentMovie?.title || "Movie Player"}
+                className="w-full h-full border-0 rounded-3xl"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <>
+                <img 
+                  src={currentMovie?.backdrop || "https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=1400&auto=format&fit=crop&q=80"} 
+                  alt={currentMovie?.title || "Movie Player"}
+                  className="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-102"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30 pointer-events-none"></div>
+                <button
+                  onClick={() => {
+                    setIsPlaying(true);
+                    setIsTrailerActive(true);
+                  }}
+                  aria-label="Play"
+                  className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 border border-white/40 flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all shadow-2xl cursor-pointer z-10"
+                >
+                  <Play className="w-7 h-7 fill-white translate-x-0.5" />
+                </button>
+              </>
+            )}
 
-            {/* Gradient Overlay for Controls */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30 pointer-events-none"></div>
+            {/* Top Video Mode Toggle Overlay */}
+            <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-20 pointer-events-auto">
+              <span className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono">
+                <span className={`w-2 h-2 rounded-full ${isPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+                <span>{isTrailerActive && isPlaying ? (dwellRewarded ? 'Live Video Stream • +2.0 RL Reward' : 'Live Video Stream Active') : 'Cinema Poster Mode'}</span>
+              </span>
 
-            {/* Central Play/Pause Watermark Button on Hover */}
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? "Pause" : "Play"}
-              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all shadow-2xl cursor-pointer"
-            >
-              {isPlaying ? <Pause className="w-7 h-7 fill-white" /> : <Play className="w-7 h-7 fill-white translate-x-0.5" />}
-            </button>
+              <button
+                onClick={() => setIsTrailerActive(!isTrailerActive)}
+                className="px-2.5 py-1 rounded-full bg-white/90 hover:bg-white text-slate-900 text-[10px] font-bold shadow-md transition-all cursor-pointer"
+              >
+                {isTrailerActive ? 'Show Poster' : 'Play Live Stream'}
+              </button>
+            </div>
 
             {/* Bottom Player Video Controls Bar (Identical to screenshot) */}
             <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-2 text-white">
@@ -576,9 +632,7 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
                       alt={sim.title} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-white text-[9px] font-mono">
-                      {sim.duration}
-                    </span>
+
                   </div>
                   <div className="p-2 space-y-1">
                     <h4 className="font-bold text-xs text-slate-900 dark:text-white truncate group-hover:text-blue-600 transition-colors">
@@ -657,9 +711,7 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
                         <span className="absolute top-1 left-1 w-4 h-4 rounded-full bg-blue-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs">
                           {idx + 1}
                         </span>
-                        <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/80 text-white text-[8px] font-mono">
-                          {item.duration}
-                        </span>
+
                       </div>
 
                       {/* Content Info */}

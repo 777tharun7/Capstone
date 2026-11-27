@@ -359,33 +359,71 @@ export default function Navbar({
               )}
             </div>
 
-            {/* User Profile Avatar Pill (Real Names) */}
+            {/* User Profile Avatar Pill (Structured with crisp borders) */}
             <div className="relative" ref={userRef}>
-              <div 
+              <button
+                type="button"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="flex items-center space-x-2 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full py-1 pl-1 pr-3 cursor-pointer transition-colors"
+                className="flex items-center space-x-2.5 bg-slate-100/90 hover:bg-slate-200/70 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-600 rounded-xl py-1.5 pl-1.5 pr-3 cursor-pointer transition-all duration-200 shadow-2xs hover:shadow-xs group focus:outline-none focus:ring-2 focus:ring-blue-500/30"
               >
-                <div className={`w-7 h-7 rounded-full ${getUserProfile(currentUser).avatarBg || 'bg-blue-600'} text-white flex items-center justify-center font-bold text-xs shadow-xs`}>
+                {/* Avatar with clean border */}
+                <div className={`w-7 h-7 rounded-lg ${getUserProfile(currentUser).avatarBg || 'bg-blue-600'} text-white flex items-center justify-center font-bold text-xs shadow-xs border border-white/20 flex-shrink-0`}>
                   {getUserProfile(currentUser).initials || "TD"}
                 </div>
+
+                {/* Structured Name & Role Badge Container */}
                 <div className="flex flex-col text-left">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white leading-none">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                     {getUserProfile(currentUser).shortName}
                   </span>
-                  <span className="text-[9px] text-slate-400 dark:text-slate-400 font-medium leading-none mt-0.5">
+                  {/* Distinct, bordered role badge */}
+                  <span className="inline-flex items-center px-1.5 py-0.2 mt-0.5 rounded text-[9px] font-bold font-mono uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-100/80 dark:bg-blue-950/70 border border-blue-300 dark:border-blue-700/80 leading-none">
                     {getUserProfile(currentUser).role.split(' ')[0]}
                   </span>
                 </div>
-                <ChevronDown className="w-3 h-3 text-slate-500" />
-              </div>
 
-              {/* User Dropdown with Real Names */}
+                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white transition-transform duration-200 ${userDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+              </button>
+
+              {/* User Dropdown with Real Names & Crisp Structured Borders */}
               {userDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3.5 py-1.5 border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono">
-                    Switch User Persona
+                <div className="absolute right-0 mt-2.5 w-72 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border-2 border-slate-300 dark:border-slate-700 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  
+                  {/* Current Active User Card */}
+                  <div className="p-3 mb-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <div className={`w-8 h-8 rounded-lg ${getUserProfile(currentUser).avatarBg} text-white flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-xs border border-white/20`}>
+                        {getUserProfile(currentUser).initials}
+                      </div>
+                      <div className="truncate">
+                        <span className="block font-bold text-slate-900 dark:text-white text-xs truncate">
+                          {getUserProfile(currentUser).name}
+                        </span>
+                        <span className="inline-block text-[9px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded border border-blue-200 dark:border-blue-800">
+                          {getUserProfile(currentUser).role}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setActivePage('profile');
+                        setUserDropdownOpen(false);
+                      }}
+                      title="View Profile State"
+                      className="px-2 py-1 text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors"
+                    >
+                      State
+                    </button>
                   </div>
-                  <div className="max-h-64 overflow-y-auto py-1">
+
+                  {/* Section Title */}
+                  <div className="px-2 py-1.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
+                    <span>Switch User Persona</span>
+                    <span>ID Range (1–8)</span>
+                  </div>
+
+                  {/* Persona Options with Defined Row Borders */}
+                  <div className="max-h-64 overflow-y-auto py-1 divide-y divide-slate-100 dark:divide-slate-800/80">
                     {[1, 2, 3, 4, 5, 6, 7, 8].map(uid => {
                       const prof = getUserProfile(uid);
                       const isCur = currentUser === uid;
@@ -396,12 +434,14 @@ export default function Navbar({
                             setCurrentUser(uid);
                             setUserDropdownOpen(false);
                           }}
-                          className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors ${
-                            isCur ? 'bg-blue-50/80 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-700 dark:text-slate-300'
+                          className={`w-full text-left px-2.5 py-2 text-xs flex items-center justify-between rounded-lg my-0.5 transition-colors ${
+                            isCur 
+                              ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700 font-bold' 
+                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
                           }`}
                         >
                           <div className="flex items-center space-x-2.5 min-w-0">
-                            <div className={`w-6 h-6 rounded-full ${prof.avatarBg} text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0`}>
+                            <div className={`w-6 h-6 rounded-md ${prof.avatarBg} text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 shadow-2xs`}>
                               {prof.initials}
                             </div>
                             <div className="truncate">
@@ -409,20 +449,26 @@ export default function Navbar({
                               <span className="block text-[10px] text-slate-400 font-medium truncate">{prof.role}</span>
                             </div>
                           </div>
-                          <span className="text-[10px] text-slate-400 font-mono ml-2">#{uid}</span>
+                          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ml-2 ${
+                            isCur ? 'bg-blue-100 text-blue-800 border-blue-300 font-bold' : 'bg-slate-100 text-slate-500 border-slate-200'
+                          }`}>
+                            #{uid}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
-                  <div className="border-t border-slate-100 dark:border-slate-800 mt-1 pt-1.5 px-2">
+
+                  {/* Footer */}
+                  <div className="border-t border-slate-200 dark:border-slate-800 mt-1 pt-2">
                     <button
                       onClick={() => {
                         setActivePage('login');
                         setUserDropdownOpen(false);
                       }}
-                      className="w-full text-center py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-xs text-blue-600 dark:text-blue-400 font-bold transition-colors"
+                      className="w-full text-center py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs text-blue-600 dark:text-blue-400 font-bold border border-slate-300 dark:border-slate-700 transition-colors"
                     >
-                      View All Personas →
+                      View All 16 Personas & Demographics →
                     </button>
                   </div>
                 </div>

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { getMovieTrailerId } from '../utils/movieDatabase';
 import { 
   Star, 
   Heart, 
@@ -52,6 +53,34 @@ export default function RecommendationCard({
   const [isInteracting, setIsInteracting] = useState(false);
   const [feedbackSuccess, setFeedbackSuccess] = useState(null);
   const [showExplainModal, setShowExplainModal] = useState(false);
+  const [showTrailerModal, setShowTrailerModal] = useState(false);
+  const [dwellSec, setDwellSec] = useState(0);
+  const [dwellRewarded, setDwellRewarded] = useState(false);
+
+  const trailerId = getMovieTrailerId(item.title, item.primary_genre);
+
+  // Live Dwell-Time Tracking when watching trailer
+  useEffect(() => {
+    let timer;
+    if (showTrailerModal) {
+      timer = setInterval(() => {
+        setDwellSec(prev => {
+          const nextVal = prev + 1;
+          if (nextVal >= 5 && !dwellRewarded) {
+            setDwellRewarded(true);
+            if (onInteract) {
+              onInteract(item.action_id, 'meaningful_interaction');
+            }
+          }
+          return nextVal;
+        });
+      }, 1000);
+    } else {
+      setDwellSec(0);
+      setDwellRewarded(false);
+    }
+    return () => clearInterval(timer);
+  }, [showTrailerModal, dwellRewarded, item.action_id, onInteract]);
 
   const posterUrl = POSTERS[item.title] || POSTERS["default"];
   const genreColor = GENRE_COLORS[item.primary_genre] || GENRE_COLORS.default;
@@ -108,6 +137,18 @@ export default function RecommendationCard({
               </span>
             </div>
           </div>
+
+          {/* Center Play Trailer Hover Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowTrailerModal(true);
+            }}
+            title="Watch Live Trailer (Zero-API Open Embed)"
+            className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-white/95 hover:bg-white text-blue-600 shadow-xl flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 transition-all z-10 cursor-pointer border border-blue-100"
+          >
+            <Play className="w-5 h-5 fill-current ml-0.5" />
+          </button>
 
           {/* Rating & Rank Pill */}
           <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-xs">
@@ -379,6 +420,100 @@ export default function RecommendationCard({
             >
               Close Explainability Inspector
             </button>
+
+          </div>
+        </div>
+      )}
+
+      {/* Live Video Trailer Modal (Zero API Key - Direct Open Web Stream) */}
+      {showTrailerModal && (
+        <div 
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowTrailerModal(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl flex flex-col space-y-3 p-4 sm:p-5 text-white"
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="flex items-center space-x-2">
+                <span className="p-1.5 rounded-lg bg-blue-600/30 text-blue-400 border border-blue-500/40">
+                  <Play className="w-4 h-4 fill-current" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-sm text-white flex items-center gap-2">
+                    {item.title}
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700">
+                      Open Video Stream
+                    </span>
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    Live trailer embed • Sequential RL Dwell-Time Monitoring
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setShowTrailerModal(false)}
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Live Video IFrame Player */}
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800 shadow-inner">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${trailerId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
+                title={`${item.title} Trailer`}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+
+            {/* Dwell-Time & RL Feedback Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 text-xs">
+              <div className="flex items-center space-x-2">
+                <div className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono flex items-center space-x-1.5 ${
+                  dwellRewarded 
+                    ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300 font-bold' 
+                    : 'bg-slate-800 border-slate-700 text-slate-300'
+                }`}>
+                  <Zap className={`w-3 h-3 ${dwellRewarded ? 'text-emerald-400 fill-emerald-400' : 'text-blue-400'}`} />
+                  <span>{dwellRewarded ? 'Active Stream • +2.0 RL Reward Applied' : 'Live Interactive Stream Active'}</span>
+                </div>
+              </div>
+
+              {/* Action Buttons in Modal */}
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={(e) => {
+                    handleAction(e, 'like');
+                    setShowTrailerModal(false);
+                  }}
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"
+                >
+                  <Heart className="w-3 h-3 fill-current" />
+                  <span>Like (+3.0)</span>
+                </button>
+                <button
+                  onClick={async (e) => {
+                    setShowTrailerModal(false);
+                    if (onInteract) await onInteract(item.action_id, 'click');
+                    if (onViewDetail) onViewDetail(item.action_id);
+                  }}
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors"
+                >
+                  <Eye className="w-3 h-3" />
+                  <span>Full Cinema Player</span>
+                </button>
+              </div>
+            </div>
 
           </div>
         </div>

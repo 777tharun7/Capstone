@@ -109,7 +109,7 @@ export default function HomePage({ setActivePage, activeModel }) {
     <div className="space-y-12 py-6 animate-in fade-in duration-300">
       
       {/* Hero Section Container */}
-      <section className="relative bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 rounded-3xl border border-slate-200/80 p-8 lg:p-12 shadow-soft overflow-hidden">
+      <section className="relative bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-8 lg:p-12 shadow-soft overflow-hidden">
         
         {/* Soft Background Accents */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -142,10 +142,10 @@ export default function HomePage({ setActivePage, activeModel }) {
             </p>
 
             {/* CTA Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
               <button
                 onClick={() => setActivePage('recommendations')}
-                className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-soft-md hover:shadow-soft-lg transition-all hover:scale-[1.02]"
+                className="w-full sm:w-auto flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-soft-md hover:shadow-soft-lg transition-all hover:scale-[1.02] cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-white" />
                 <span>Try Interactive Demo →</span>
@@ -153,7 +153,7 @@ export default function HomePage({ setActivePage, activeModel }) {
 
               <button
                 onClick={() => setActivePage('rl-demo')}
-                className="flex items-center space-x-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 shadow-soft-sm transition-all"
+                className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 shadow-soft-sm transition-all cursor-pointer"
               >
                 <Activity className="w-4 h-4 text-blue-600" />
                 <span>Live MDP Visualizer</span>
@@ -161,7 +161,7 @@ export default function HomePage({ setActivePage, activeModel }) {
 
               <button
                 onClick={() => setActivePage('about')}
-                className="flex items-center space-x-2 px-5 py-3 rounded-xl bg-purple-50 hover:bg-purple-100/80 text-purple-700 font-semibold text-sm border border-purple-200/80 transition-all"
+                className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-purple-50 hover:bg-purple-100/80 text-purple-700 font-semibold text-sm border border-purple-200/80 transition-all cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-purple-600" />
                 <span>View Research Paper</span>
@@ -207,7 +207,7 @@ export default function HomePage({ setActivePage, activeModel }) {
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 font-medium block uppercase tracking-wider">Retention Uplift</span>
-                  <span className="text-xs font-bold text-emerald-600 font-mono">+30% vs Static CF</span>
+                  <span className="text-xs font-bold text-emerald-600 font-mono">+38% vs Static CF</span>
                 </div>
               </div>
 
@@ -324,7 +324,7 @@ export default function HomePage({ setActivePage, activeModel }) {
               <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-soft-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-slate-700">User Engagement</span>
-                  <span className="text-[11px] font-bold text-emerald-600 font-mono">+30%</span>
+                  <span className="text-[11px] font-bold text-emerald-600 font-mono">+38%</span>
                 </div>
                 <div className="h-10 w-full mt-1">
                   <ResponsiveContainer width="100%" height="100%">

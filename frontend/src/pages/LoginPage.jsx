@@ -30,7 +30,7 @@ export default function LoginPage({ currentUser, setCurrentUser, setActivePage }
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto py-6 space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-[1400px] w-full mx-auto py-6 space-y-8 animate-in fade-in duration-300 min-w-0">
       
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -47,7 +47,7 @@ export default function LoginPage({ currentUser, setCurrentUser, setActivePage }
       </div>
 
       {/* Grid of Real Personas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 min-w-0 w-full">
         {users.map((u) => {
           const prof = getUserProfile(u.user_id);
           const isSelected = currentUser === u.user_id;

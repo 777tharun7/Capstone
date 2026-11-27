@@ -183,7 +183,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-soft-sm transition-colors duration-200 w-full max-w-full overflow-x-hidden">
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-soft-sm transition-colors duration-200 w-full">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between h-14">
           
@@ -479,7 +479,7 @@ export default function Navbar({
         </div>
 
         {/* Mobile & Tablet Navigation (< 1280px) */}
-        <div className="flex xl:hidden overflow-x-auto py-2 border-t border-slate-200 dark:border-slate-800 space-x-1.5 scrollbar-none w-full max-w-full">
+        <div className="flex xl:hidden overflow-x-auto py-2 border-t border-slate-200 dark:border-slate-800 space-x-1.5 scrollbar-none w-full">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;

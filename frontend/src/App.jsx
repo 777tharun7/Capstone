@@ -33,7 +33,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-brand-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-brand-500 selection:text-white transition-colors duration-200 w-full max-w-full overflow-x-hidden">
       
       {/* Top Navigation */}
       <Navbar
@@ -47,7 +47,7 @@ export default function App() {
       />
 
       {/* Main Page Content Container */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-4 lg:px-6 pb-12 pt-2">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-4 lg:px-6 pb-12 pt-2 min-w-0 overflow-x-hidden">
         {activePage === 'home' && (
           <HomePage 
             setActivePage={setActivePage} 

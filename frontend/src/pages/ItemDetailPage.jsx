@@ -380,12 +380,12 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
       )}
 
       {/* Main Two-Column Layout (Matching user screenshot) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0 w-full">
         
         {/* =========================================================================
             LEFT COLUMN (Player + Video Meta + More Like This) - Span 8
            ========================================================================= */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-8 space-y-5 min-w-0">
           
           {/* 1. Cinematic Movie Player Screen with Live Video Embed */}
           <div className="relative aspect-video rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl group select-none">
@@ -659,7 +659,7 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
         {/* =========================================================================
             RIGHT COLUMN ("UP NEXT — Recommended by RL Agent" & Explanations) - Span 4
            ========================================================================= */}
-        <div className="lg:col-span-4 space-y-5">
+        <div className="lg:col-span-4 space-y-5 min-w-0">
           
           {/* UP NEXT Box */}
           <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft-sm space-y-4">

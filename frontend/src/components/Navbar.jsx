@@ -183,7 +183,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-soft-sm transition-colors duration-200">
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-soft-sm transition-colors duration-200 w-full max-w-full overflow-x-hidden">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between h-14">
           
@@ -210,7 +210,7 @@ export default function Navbar({
           </div>
 
           {/* Center Navigation Bar */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activePage === item.id;
@@ -218,13 +218,13 @@ export default function Navbar({
                 <button
                   key={item.id}
                   onClick={() => setActivePage(item.id)}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  className={`flex items-center space-x-1.5 px-2.5 2xl:px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-700/60 font-bold shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -478,8 +478,8 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <div className="flex lg:hidden overflow-x-auto py-2 border-t border-slate-200 dark:border-slate-800 space-x-1.5 scrollbar-none">
+        {/* Mobile & Tablet Navigation (< 1280px) */}
+        <div className="flex xl:hidden overflow-x-auto py-2 border-t border-slate-200 dark:border-slate-800 space-x-1.5 scrollbar-none w-full max-w-full">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;

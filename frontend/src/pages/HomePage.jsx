@@ -109,16 +109,16 @@ export default function HomePage({ setActivePage, activeModel }) {
     <div className="space-y-12 py-6 animate-in fade-in duration-300">
       
       {/* Hero Section Container */}
-      <section className="relative bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-8 lg:p-12 shadow-soft overflow-hidden">
+      <section className="relative bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-8 lg:p-12 shadow-soft overflow-hidden w-full max-w-full">
         
         {/* Soft Background Accents */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 w-full min-w-0">
           
           {/* Left Hero Content */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 min-w-0">
             
             {/* Top Academic Badge */}
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold shadow-xs">
@@ -216,10 +216,10 @@ export default function HomePage({ setActivePage, activeModel }) {
           </div>
 
           {/* Right Hero Visual: 3D Robot + Floating Recommendation Cards & Live Charts */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center min-w-0 w-full">
             
             {/* Center Robot & Recommendation Stack */}
-            <div className="lg:col-span-7 space-y-3 relative">
+            <div className="lg:col-span-7 space-y-3 relative min-w-0">
               
               {/* Robot Illustration / Avatar Card */}
               <div className="flex items-center justify-center p-3">
@@ -318,7 +318,7 @@ export default function HomePage({ setActivePage, activeModel }) {
             </div>
 
             {/* Right Mini Telemetry Charts Column */}
-            <div className="lg:col-span-5 space-y-3">
+            <div className="lg:col-span-5 space-y-3 min-w-0 w-full">
               
               {/* User Engagement Sparkline */}
               <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-soft-sm">

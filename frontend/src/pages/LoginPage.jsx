@@ -80,16 +80,23 @@ export default function LoginPage({ currentUser, setCurrentUser, setActivePage }
                   </div>
                 </div>
 
-                {isSelected ? (
-                  <span className="flex items-center space-x-1 text-[10px] font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full border border-blue-200 flex-shrink-0">
-                    <CheckCircle2 className="w-3 h-3 text-blue-600" />
-                    <span>Active</span>
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 flex-shrink-0">
-                    #{u.user_id}
-                  </span>
-                )}
+                <div className="flex flex-col items-end space-y-1 flex-shrink-0">
+                  {isSelected ? (
+                    <span className="flex items-center space-x-1 text-[10px] font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full border border-blue-200">
+                      <CheckCircle2 className="w-3 h-3 text-blue-600" />
+                      <span>Active</span>
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                      #{u.user_id}
+                    </span>
+                  )}
+                  {prof.rollNo && (
+                    <span className="text-[9px] font-mono font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded">
+                      {prof.rollNo}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Bio & Genre Affinity */}

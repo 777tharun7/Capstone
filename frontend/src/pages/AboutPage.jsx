@@ -16,7 +16,8 @@ import {
   Sparkles,
   Zap,
   TrendingUp,
-  GitBranch
+  GitBranch,
+  Users
 } from 'lucide-react';
 
 export default function AboutPage() {
@@ -331,6 +332,101 @@ export default function AboutPage() {
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
               Myopic CTR algorithms trap users in addictive, high-fatigue repetition loops. Our sequential MDP dynamically paces diversity and recognizes user fatigue, fostering responsible content consumption.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Research Project Team & Presenters (Matching Canva Slide 2) */}
+      <section className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center space-x-2.5">
+            <span className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+              <Users className="w-5 h-5" />
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Our Team — Project Presenters & Responsibilities</h2>
+              <p className="text-xs text-slate-500 mt-0.5">Capstone Research Group • Autonomous Reinforcement Learning Recommendation Platform</p>
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-bold">
+            5 Researchers
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
+          {/* Tharun */}
+          <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-2">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 rounded-lg bg-blue-600 text-white font-black text-xs flex items-center justify-center shadow-xs">TH</div>
+              <div>
+                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Tharun</h4>
+                <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">2K23CSUN01245</span>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-blue-200/60 dark:border-blue-800/60">
+              <span className="font-bold text-[11px] text-blue-800 dark:text-blue-300 block">Team Lead & Full-Stack</span>
+              <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">Web app, backend API, deployment & system orchestration.</p>
+            </div>
+          </div>
+
+          {/* Gunna */}
+          <div className="p-4 rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50/40 dark:bg-teal-950/20 space-y-2">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 rounded-lg bg-teal-600 text-white font-black text-xs flex items-center justify-center shadow-xs">GU</div>
+              <div>
+                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Gunna</h4>
+                <span className="text-[10px] font-mono font-bold text-teal-600 dark:text-teal-400">2K23CSUN01247</span>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-teal-200/60 dark:border-teal-800/60">
+              <span className="font-bold text-[11px] text-teal-800 dark:text-teal-300 block">MDP & Reward Design</span>
+              <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">MDP and reward design, literature review & environment modeling.</p>
+            </div>
+          </div>
+
+          {/* Harsh */}
+          <div className="p-4 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-2">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white font-black text-xs flex items-center justify-center shadow-xs">HA</div>
+              <div>
+                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Harsh</h4>
+                <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400">2K23CSUN01252</span>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-indigo-200/60 dark:border-indigo-800/60">
+              <span className="font-bold text-[11px] text-indigo-800 dark:text-indigo-300 block">PPT & Report Work</span>
+              <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">PPT and report work, empirical result analysis & presentation.</p>
+            </div>
+          </div>
+
+          {/* Parv */}
+          <div className="p-4 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/40 dark:bg-purple-950/20 space-y-2">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 rounded-lg bg-purple-600 text-white font-black text-xs flex items-center justify-center shadow-xs">PA</div>
+              <div>
+                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Parv</h4>
+                <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400">2K23CSUN01261</span>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-purple-200/60 dark:border-purple-800/60">
+              <span className="font-bold text-[11px] text-purple-800 dark:text-purple-300 block">RL Model Development</span>
+              <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">RL model development, DQN & PPO training and loss convergence.</p>
+            </div>
+          </div>
+
+          {/* Yash */}
+          <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-2">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 rounded-lg bg-amber-600 text-white font-black text-xs flex items-center justify-center shadow-xs">YA</div>
+              <div>
+                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Yash</h4>
+                <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">2K23CSUN01283</span>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-amber-200/60 dark:border-amber-800/60">
+              <span className="font-bold text-[11px] text-amber-800 dark:text-amber-300 block">Baseline Models & Testing</span>
+              <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">Baseline models (CF, LinUCB) and integration test suites.</p>
+            </div>
           </div>
         </div>
       </section>

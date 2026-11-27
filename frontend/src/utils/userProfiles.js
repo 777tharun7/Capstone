@@ -6,53 +6,58 @@
 export const REAL_USERS = [
   {
     user_id: 1,
-    name: "Tharun Devanboina",
+    name: "Tharun",
     shortName: "Tharun",
-    role: "Lead ML Researcher",
+    rollNo: "2K23CSUN01245",
+    role: "Team Lead & Full-Stack Developer",
     favoriteGenre: "Action & Sci-Fi",
     avatarBg: "bg-blue-600",
-    initials: "TD",
-    bio: "Passionate about Reinforcement Learning, multi-step sequential decision processes, and cinematic sci-fi franchises."
+    initials: "TH",
+    bio: "Roll No: 2K23CSUN01245. Team Lead and Full-Stack Developer (web app, backend API, deployment, and RL orchestration)."
   },
   {
     user_id: 2,
-    name: "Alex Morgan",
-    shortName: "Alex",
-    role: "Film Critic & Cinephile",
-    favoriteGenre: "Drama & Classic Cinema",
-    avatarBg: "bg-purple-600",
-    initials: "AM",
-    bio: "Focuses on deep narrative complexity, classic masterpieces from the 70s-90s, and high-engagement character studies."
+    name: "Gunna",
+    shortName: "Gunna",
+    rollNo: "2K23CSUN01247",
+    role: "MDP & Reward Design",
+    favoriteGenre: "Drama & Adventure",
+    avatarBg: "bg-teal-600",
+    initials: "GU",
+    bio: "Roll No: 2K23CSUN01247. MDP and Reward Design, literature review, and sequential user interaction modeling."
   },
   {
     user_id: 3,
-    name: "Sarah Connor",
-    shortName: "Sarah",
-    role: "Sci-Fi Enthusiast",
-    favoriteGenre: "Action & Thriller",
-    avatarBg: "bg-emerald-600",
-    initials: "SC",
-    bio: "Loves cyberpunk thrillers, fast-paced action sequences, and dystopian technological themes."
+    name: "Harsh",
+    shortName: "Harsh",
+    rollNo: "2K23CSUN01252",
+    role: "PPT & Report Work",
+    favoriteGenre: "Sci-Fi & Thriller",
+    avatarBg: "bg-indigo-600",
+    initials: "HA",
+    bio: "Roll No: 2K23CSUN01252. PPT and report work, empirical result analysis, and academic presentation delivery."
   },
   {
     user_id: 4,
-    name: "David Miller",
-    shortName: "David",
-    role: "Data Systems Architect",
-    favoriteGenre: "Crime & Film-Noir",
-    avatarBg: "bg-amber-600",
-    initials: "DM",
-    bio: "Drawn to psychological mysteries, neo-noir detective narratives, and suspenseful plot twists."
+    name: "Parv",
+    shortName: "Parv",
+    rollNo: "2K23CSUN01261",
+    role: "RL Model Development",
+    favoriteGenre: "Action & Fantasy",
+    avatarBg: "bg-purple-600",
+    initials: "PA",
+    bio: "Roll No: 2K23CSUN01261. RL Model Development (DQN and PPO policy training, Actor-Critic networks, Bellman TD loss)."
   },
   {
     user_id: 5,
-    name: "Elena Rostova",
-    shortName: "Elena",
-    role: "Visual Arts Designer",
-    favoriteGenre: "Animation & Fantasy",
-    avatarBg: "bg-rose-600",
-    initials: "ER",
-    bio: "Appreciates stunning visual cinematography, high-fantasy world-building, and animated storytelling."
+    name: "Yash",
+    shortName: "Yash",
+    rollNo: "2K23CSUN01283",
+    role: "Baseline Models & Testing",
+    favoriteGenre: "Crime & Film-Noir",
+    avatarBg: "bg-amber-600",
+    initials: "YA",
+    bio: "Roll No: 2K23CSUN01283. Baseline Models (Collaborative Filtering, LinUCB Contextual Bandit) and system verification."
   },
   {
     user_id: 6,

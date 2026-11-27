@@ -11,9 +11,12 @@ import {
 } from 'lucide-react';
 import TrainingRewardChart from '../charts/TrainingRewardChart';
 import { getTrainingHistory } from '../services/api';
+import ppoHistory from '../data/ppo_training_history.json';
+import dqnHistory from '../data/dqn_training_history.json';
+import banditHistory from '../data/bandit_training_history.json';
 
 export default function ExperimentsPage() {
-  const [history, setHistory] = useState({ ppo: [], dqn: [], bandit: [] });
+  const [history, setHistory] = useState({ ppo: ppoHistory || [], dqn: dqnHistory || [], bandit: banditHistory || [] });
   const [selectedModel, setSelectedModel] = useState("ppo");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -25,9 +28,10 @@ export default function ExperimentsPage() {
     setIsLoading(true);
     try {
       const data = await getTrainingHistory();
-      setHistory(data || { ppo: [], dqn: [], bandit: [] });
+      setHistory(data || { ppo: ppoHistory, dqn: dqnHistory, bandit: banditHistory });
     } catch (e) {
       console.error("Error loading training history", e);
+      setHistory({ ppo: ppoHistory, dqn: dqnHistory, bandit: banditHistory });
     } finally {
       setIsLoading(false);
     }

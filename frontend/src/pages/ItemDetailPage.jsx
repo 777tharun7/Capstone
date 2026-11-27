@@ -321,6 +321,10 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
     setCurrentTimeSec(0);
     setProgressPercent(0);
     setUserFeedback(null);
+    setDwellTimeSec(0);
+    setDwellRewarded(false);
+    setIsPlaying(true);
+    setIsTrailerActive(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Show RL transition notification

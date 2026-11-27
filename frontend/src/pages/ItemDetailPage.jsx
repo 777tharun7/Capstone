@@ -434,74 +434,76 @@ export default function ItemDetailPage({ itemId, onBack, currentUser = 1, active
               </button>
             </div>
 
-            {/* Bottom Player Video Controls Bar (Identical to screenshot) */}
-            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-2 text-white">
-              
-              {/* Scrub / Progress Bar */}
-              <div 
-                className="w-full h-1.5 bg-white/30 rounded-full overflow-hidden cursor-pointer relative hover:h-2.5 transition-all"
-                onClick={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const clickX = e.clientX - rect.left;
-                  const newPercent = (clickX / rect.width) * 100;
-                  setProgressPercent(newPercent);
-                  setCurrentTimeSec(Math.floor((newPercent / 100) * totalDurationSec));
-                }}
-              >
-                <div 
-                  className="h-full bg-red-600 rounded-full relative"
-                  style={{ width: `${progressPercent}%` }}
-                >
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-md scale-0 group-hover:scale-100 transition-transform"></div>
-                </div>
-              </div>
-
-              {/* Controls Row */}
-              <div className="flex items-center justify-between text-xs font-medium pt-1">
+            {/* Bottom Player Video Controls Bar (Only when in cinema poster mode) */}
+            {(!isTrailerActive || !isPlaying) && (
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-2 text-white bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-auto">
                 
-                {/* Left Controls: Play, Next, Volume, Timestamp */}
-                <div className="flex items-center space-x-4">
-                  <button 
-                    onClick={() => setIsPlaying(!isPlaying)}
-                    className="hover:text-red-500 transition-colors focus:outline-none"
-                    aria-label="Play/Pause"
+                {/* Scrub / Progress Bar */}
+                <div 
+                  className="w-full h-1.5 bg-white/30 rounded-full overflow-hidden cursor-pointer relative hover:h-2.5 transition-all"
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const newPercent = (clickX / rect.width) * 100;
+                    setProgressPercent(newPercent);
+                    setCurrentTimeSec(Math.floor((newPercent / 100) * totalDurationSec));
+                  }}
+                >
+                  <div 
+                    className="h-full bg-red-600 rounded-full relative"
+                    style={{ width: `${progressPercent}%` }}
                   >
-                    {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
-                  </button>
-                  <button 
-                    onClick={() => handleSelectNextMovie(upNextList[0])}
-                    title="Next Video"
-                    className="hover:text-red-500 transition-colors"
-                  >
-                    <FastForward className="w-4 h-4" />
-                  </button>
-                  <button 
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="hover:text-red-500 transition-colors"
-                    aria-label="Mute/Unmute"
-                  >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                  </button>
-                  <span className="text-[11px] font-mono opacity-90">
-                    {formatTime(currentTimeSec)} / 1:54:32
-                  </span>
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-md scale-0 group-hover:scale-100 transition-transform"></div>
+                  </div>
                 </div>
 
-                {/* Right Controls: CC, Settings, Fullscreen */}
-                <div className="flex items-center space-x-3.5">
-                  <button title="Subtitles / CC" className="px-1.5 py-0.5 rounded border border-white/40 text-[10px] font-bold hover:bg-white/20 transition-colors">
-                    CC
-                  </button>
-                  <button title="Playback Settings" className="hover:text-red-500 transition-colors">
-                    <Settings className="w-4 h-4" />
-                  </button>
-                  <button title="Full Screen" className="hover:text-red-500 transition-colors">
-                    <Maximize className="w-4 h-4" />
-                  </button>
-                </div>
+                {/* Controls Row */}
+                <div className="flex items-center justify-between text-xs font-medium pt-1">
+                  
+                  {/* Left Controls: Play, Next, Volume */}
+                  <div className="flex items-center space-x-4">
+                    <button 
+                      onClick={() => {
+                        setIsPlaying(true);
+                        setIsTrailerActive(true);
+                      }}
+                      className="hover:text-red-500 transition-colors focus:outline-none cursor-pointer"
+                      aria-label="Play Video"
+                    >
+                      <Play className="w-4 h-4 fill-current" />
+                    </button>
+                    <button 
+                      onClick={() => handleSelectNextMovie(upNextList[0])}
+                      title="Next Video"
+                      className="hover:text-red-500 transition-colors cursor-pointer"
+                    >
+                      <FastForward className="w-4 h-4" />
+                    </button>
+                    <button 
+                      onClick={() => setIsMuted(!isMuted)}
+                      className="hover:text-red-500 transition-colors cursor-pointer"
+                      aria-label="Mute/Unmute"
+                    >
+                      {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    </button>
+                  </div>
 
+                  {/* Right Controls: CC, Settings, Fullscreen */}
+                  <div className="flex items-center space-x-3.5">
+                    <button title="Subtitles / CC" className="px-1.5 py-0.5 rounded border border-white/40 text-[10px] font-bold hover:bg-white/20 transition-colors">
+                      CC
+                    </button>
+                    <button title="Playback Settings" className="hover:text-red-500 transition-colors">
+                      <Settings className="w-4 h-4" />
+                    </button>
+                    <button title="Full Screen" className="hover:text-red-500 transition-colors">
+                      <Maximize className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                </div>
               </div>
-            </div>
+            )}
 
           </div>
 

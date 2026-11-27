@@ -14,9 +14,10 @@ import {
 import ModelComparisonChart from '../charts/ModelComparisonChart';
 import MetricRadarChart from '../charts/MetricRadarChart';
 import { getResearchComparison, triggerEvaluation } from '../services/api';
+import evalResults from '../data/evaluation_results.json';
 
 export default function EvaluationPage() {
-  const [benchmarkData, setBenchmarkData] = useState(null);
+  const [benchmarkData, setBenchmarkData] = useState(evalResults);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedMetric, setSelectedMetric] = useState("accuracy");
   const [isEvaluating, setIsEvaluating] = useState(false);
@@ -29,11 +30,13 @@ export default function EvaluationPage() {
     setIsLoading(true);
     try {
       const res = await getResearchComparison();
-      if (res && res.data) {
-        setBenchmarkData(res.data);
+      const data = res?.data || res || evalResults;
+      if (data && typeof data === 'object') {
+        setBenchmarkData(data);
       }
     } catch (e) {
       console.error("Error fetching evaluation benchmark", e);
+      setBenchmarkData(evalResults);
     } finally {
       setIsLoading(false);
     }

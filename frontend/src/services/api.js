@@ -306,12 +306,48 @@ export const getModelStatus = async () => {
   } catch (err) {
     return {
       active_model: localActiveModel,
-      models: {
-        "PPO": { loaded: true, type: "Proximal Policy Optimization", memory_size: "1.4 MB", device: "CPU", episodes_trained: 300, avg_return: 28.6 },
-        "DQN": { loaded: true, type: "Deep Q-Network", memory_size: "1.2 MB", device: "CPU", episodes_trained: 300, avg_return: 24.2 },
-        "Contextual Bandit": { loaded: true, type: "LinUCB Linear Upper Confidence Bound", memory_size: "320 KB", episodes_trained: 150, avg_return: 17.8 },
-        "Collaborative Filtering": { loaded: true, type: "Matrix Factorization SVD", memory_size: "512 KB", episodes_trained: 1, avg_return: 14.1 }
-      }
+      models: [
+        {
+          name: "Collaborative Filtering",
+          type: "Matrix Factorization Baseline",
+          loaded: true,
+          checkpoint: "saved_models/cf_model/cf_model.pkl",
+          description: "Offline static matrix factorization baseline using user rating vectors and cosine item similarities.",
+          memory_size: "512 KB",
+          episodes_trained: 35,
+          avg_return: 14.1
+        },
+        {
+          name: "Contextual Bandit",
+          type: "LinUCB Linear Bandit",
+          loaded: true,
+          checkpoint: "saved_models/bandit_model/bandit_model.pkl",
+          description: "Online contextual multi-armed bandit balancing immediate reward exploitation with upper confidence bound exploration.",
+          memory_size: "320 KB",
+          episodes_trained: 150,
+          avg_return: 17.8
+        },
+        {
+          name: "DQN",
+          type: "Deep Q-Network",
+          loaded: true,
+          checkpoint: "saved_models/dqn_model/dqn_model.pt",
+          description: "Value-based deep reinforcement learning estimating state-action Q-values via Bellman temporal difference learning.",
+          memory_size: "1.2 MB",
+          episodes_trained: 300,
+          avg_return: 24.2
+        },
+        {
+          name: "PPO",
+          type: "Proximal Policy Optimization",
+          loaded: true,
+          checkpoint: "saved_models/ppo_model/ppo_model.pt",
+          description: "Primary proposed model optimizing sequential engagement & retention via clipped surrogate objective.",
+          memory_size: "1.4 MB",
+          episodes_trained: 300,
+          avg_return: 28.6
+        }
+      ]
     };
   }
 };
@@ -331,7 +367,10 @@ export const getResearchComparison = async () => {
     const res = await apiClient.get('/research/comparison');
     return res.data;
   } catch (err) {
-    return evalResults;
+    return {
+      status: "ready",
+      data: evalResults
+    };
   }
 };
 
@@ -371,7 +410,10 @@ export const triggerEvaluation = async (numSessions = 50) => {
     const res = await apiClient.post('/evaluate', null, { params: { num_sessions: numSessions } });
     return res.data;
   } catch (err) {
-    return evalResults;
+    return {
+      status: "ready",
+      data: evalResults
+    };
   }
 };
 

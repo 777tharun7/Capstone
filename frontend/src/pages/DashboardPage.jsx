@@ -20,9 +20,10 @@ import {
 import { getResearchComparison, getModelStatus, listDemoUsers } from '../services/api';
 import ModelComparisonChart from '../charts/ModelComparisonChart';
 import architectureImg from '../assets/system_architecture.png';
+import evalResults from '../data/evaluation_results.json';
 
 export default function DashboardPage({ setActivePage }) {
-  const [benchmark, setBenchmark] = useState({});
+  const [benchmark, setBenchmark] = useState(evalResults || {});
   const [modelStatus, setModelStatus] = useState([]);
   const [usersCount, setUsersCount] = useState(200);
   const [isImageExpanded, setIsImageExpanded] = useState(false);
@@ -40,11 +41,16 @@ export default function DashboardPage({ setActivePage }) {
         getModelStatus(),
         listDemoUsers(50)
       ]);
-      if (bRes && bRes.data) setBenchmark(bRes.data);
-      if (mRes && mRes.models) setModelStatus(mRes.models);
+      const benchmarkData = bRes?.data || bRes || evalResults;
+      if (benchmarkData) setBenchmark(benchmarkData);
+      if (mRes && mRes.models) {
+        const mList = Array.isArray(mRes.models) ? mRes.models : Object.entries(mRes.models).map(([name, info]) => ({ name, ...info }));
+        setModelStatus(mList);
+      }
       if (uRes) setUsersCount(uRes.length >= 50 ? 200 : uRes.length);
     } catch (e) {
       console.error("Error loading dashboard data", e);
+      setBenchmark(evalResults);
     }
   };
 
